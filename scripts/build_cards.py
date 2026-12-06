@@ -124,11 +124,10 @@ def save(name, card):
 
 # ---------------------------------------------------------------- hero
 def hero():
-    W, H = 840, 330
+    W, H = 840, 296
     c = Card(W, H, "Hi, I'm Salah. Data Science and AI engineering student in Sousse, Tunisia, "
-                   "building ML pipelines, data warehouses and the apps around them. Machine "
-                   "learning, data engineering, backend and APIs, Flutter apps. Open to a PFE "
-                   "(final-year) internship.")
+                   "building RAG systems, LLM apps and ML pipelines. RAG and LLMs, NLP, "
+                   "machine learning, backend and APIs.")
     c.block(0, 0, W - SHADOW, H - SHADOW, NAVY, r=26, dots=True)
     # monogram: cream tile with an orange offset block behind it
     c.add('<g transform="rotate(-5 100 112)">')
@@ -145,15 +144,12 @@ def hero():
     c.block(nx, y - 62, nw, 80, COLORS["red"], r=16, shadow=5, border=3)
     c.text(nx + 14, y, "Salah", "Display800", 66)
     c.text(x, y + 44, "Data Science & AI engineering student in Sousse, Tunisia,", "Display500", 21, CREAM)
-    c.text(x, y + 70, "building ML pipelines, data warehouses and the apps around them.", "Display500", 21, CREAM)
+    c.text(x, y + 70, "building RAG systems, LLM apps and ML pipelines.", "Display500", 21, CREAM)
     cx = x
-    for label, col in [("Machine learning", "blue"), ("Data engineering", "orange"),
-                       ("Backend & APIs", "purple"), ("Flutter apps", "green")]:
+    for label, col in [("RAG & LLMs", "orange"), ("NLP", "purple"),
+                       ("Machine learning", "blue"), ("Backend & APIs", "green")]:
         cx += c.chip(cx, y + 94, label, COLORS[col]) + 12
     assert cx <= W - 30, "hero chips overflow"
-    # status line
-    c.add(f'<circle cx="{x + 8}" cy="{y + 166}" r="6" fill="#5fd38a" stroke="{INK}" stroke-width="2"/>')
-    c.text(x + 24, y + 171, "open to a PFE (final-year) internship", "Mono", 15, MUTED)
     # tilted sticker, top right
     label = "salahghezaiel.me"
     sw = width(label, "Display800", 20) + 34
@@ -199,6 +195,7 @@ PROJECT_ICONS = {  # 28x28, drawn in cream strokes
     "spark": '<path d="M14 2c1 6 4 9 12 12-8 3-11 6-12 12-1-6-4-9-12-12 8-3 11-6 12-12z"/>',
     "db": '<ellipse cx="14" cy="6" rx="11" ry="4"/><path d="M3 6v16c0 2.2 4.9 4 11 4s11-1.8 11-4V6M3 14c0 2.2 4.9 4 11 4s11-1.8 11-4"/>',
     "nodes": '<circle cx="6" cy="6" r="4"/><circle cx="22" cy="6" r="4"/><circle cx="14" cy="22" r="4"/><path d="M10 6h8M8 9.5l4 9M20 9.5l-4 9"/>',
+    "search": '<path d="M5 2h11l5 5v9"/><path d="M16 2v5h5M5 2v22h8M9 10h7M9 14h4"/><circle cx="19" cy="21" r="4.5"/><path d="m22.3 24.3 3.2 3.2"/>',
     "ball": '<circle cx="14" cy="14" r="12"/><path d="M14 8l5 3.6-2 6H11l-2-6z"/><path d="M14 2v6M24.5 9.5l-5.5 2M21 23l-4-5M7 23l4-5M3.5 9.5l5.5 2"/>',
 }
 
@@ -234,33 +231,46 @@ def project(kicker, color, icon, title, desc, stack):
 
 # ---------------------------------------------------------------- tech stack
 STACK = [
+    ("llm & rag", "red", ["Groq", "Chroma", "sentence-transformers", "BM25", "Streamlit", "PyMuPDF"]),
     ("languages", "blue", ["Python", "Java", "C", "C++", "SQL", "Dart"]),
     ("ml & data", "green", ["pandas", "scikit-learn", "XGBoost", "Matplotlib", "Seaborn"]),
     ("backend", "purple", ["Node.js", "Express", "REST", "GraphQL", "gRPC", "Kafka"]),
     ("databases", "orange", ["PostgreSQL", "MySQL", "MongoDB", "Firebase"]),
-    ("apps & web", "red", ["Flutter", "Angular", "Django", "Symfony", ".NET"]),
-    ("tools", "teal", ["Git", "GitHub", "Robot Framework"]),
+    ("apps & web", "teal", ["Flutter", "Angular", "Django", "Symfony", ".NET"]),
+    ("tools", "blue", ["Git", "GitHub", "Robot Framework"]),
 ]
 
 
 def stack_card():
-    W = 840
-    H = 104 + len(STACK) * 50 + 16 + SHADOW
+    W, X0, LIMIT = 840, 172, 840 - SHADOW - 24
+
+    def layout(items):  # chip x positions per line; a long row wraps onto a second line
+        lines, x = [[]], X0
+        for it in items:
+            w = width(it, "Display700", 16) + 26
+            if lines[-1] and x + w > LIMIT:
+                lines.append([])
+                x = X0
+            lines[-1].append((x, it))
+            x += w + 11
+        return lines
+
+    rows = [(label, col, layout(items)) for label, col, items in STACK]
+    H = 104 + sum(42 * len(ls) + 8 for _, _, ls in rows) + 8 + SHADOW
     c = Card(W, H, "Tech stack. " + " ".join(
         f"{label}: {', '.join(items)}." for label, _, items in STACK))
     c.block(0, 0, W - SHADOW, H - SHADOW, NAVY, r=26, dots=True)
     c.text(32, 62, "Tech stack", "Display800", 34)
     c.text(W - SHADOW - 32, 58, "what I build with", "Mono", 14, MUTED, "end")
     y = 92
-    for label, col, items in STACK:
+    for label, col, ls in rows:
         c.text(32, y + 23, label, "Mono", 14, MUTED)
-        x = 172
-        for it in items:
-            x += c.chip(x, y, it, COLORS[col], size=16, h=34, pad=13) + 11
-        assert x <= W - SHADOW - 20, f"stack row overflows: {label}"
-        y += 50
+        for line in ls:
+            for x, it in line:
+                c.chip(x, y, it, COLORS[col], size=16, h=34, pad=13)
+            y += 42
+        y += 8
     return c
-
 
 if __name__ == "__main__":
     save("hero.svg", hero())
@@ -270,16 +280,16 @@ if __name__ == "__main__":
                                    ("btn-resume.svg", "Resume", "purple", "doc")]:
         save(name, button(label, col, ICONS[icon]))
     save("header-work.svg", header("Featured work", "click a card to open the repo"))
+    save("project-rag.svg", project(
+        "AI engineering · RAG", "orange", "search", "LLM Security RAG",
+        "Answers developer questions from OWASP and NIST LLM-security documents, cites "
+        "its pages and refuses what they don't cover. Right source in the top 4: 96%.",
+        ["Python", "Chroma", "Groq", "Streamlit"]))
     save("project-fashion.svg", project(
         "Machine learning", "blue", "spark", "Fashion Recommendation System",
         "Hybrid recommender on the H&M dataset: SVD collaborative filtering blended with "
         "content similarity, served by a Flask API.",
         ["Python", "scikit-learn", "Flask"]))
-    save("project-warehouse.svg", project(
-        "Data engineering", "orange", "db", "E-Commerce Data Warehouse",
-        "PostgreSQL star schema (a sales fact table and five dimensions) on the Olist "
-        "dataset, loaded by a Python ETL pipeline.",
-        ["PostgreSQL", "Python", "pygrametl"]))
     save("project-stadium.svg", project(
         "Backend", "purple", "nodes", "Stadium Reservation Microservices",
         "Node.js microservices behind a REST + GraphQL gateway, talking over gRPC and "

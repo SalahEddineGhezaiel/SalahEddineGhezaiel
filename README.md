@@ -1,5 +1,5 @@
 <p align="center">
-  <a href="https://salahghezaiel.me"><img src="assets/hero.svg" width="100%" alt="Hi, I'm Salah. Data Science and AI engineering student at the Polytechnic School of Sousse, Tunisia. Open to a PFE (final-year) internship."></a>
+  <a href="https://salahghezaiel.me"><img src="assets/hero.svg" width="100%" alt="Hi, I'm Salah. Data Science and AI engineering student in Sousse, Tunisia, building RAG systems, LLM apps and ML pipelines."></a>
 </p>
 
 <p align="center">
@@ -14,8 +14,8 @@
 <p align="center"><img src="assets/header-work.svg" width="100%" alt="Featured work"></p>
 
 <p align="center">
+  <a href="https://github.com/SalahEddineGhezaiel/LLM-Security-RAG"><img src="assets/project-rag.svg" width="49%" alt="LLM Security RAG: answers developer questions from OWASP and NIST LLM-security documents with cited pages; right source in the top 4: 96%."></a>
   <a href="https://github.com/SalahEddineGhezaiel/Fashion-Recommendation-System"><img src="assets/project-fashion.svg" width="49%" alt="Fashion Recommendation System: hybrid recommender on the H&M dataset, served by a Flask API."></a>
-  <a href="https://github.com/SalahEddineGhezaiel/ecommerce_data_warehouse"><img src="assets/project-warehouse.svg" width="49%" alt="E-Commerce Data Warehouse: PostgreSQL star schema and Python ETL on the Olist dataset."></a>
 </p>
 <p align="center">
   <a href="https://github.com/SalahEddineGhezaiel/Stadium-Microservices-Kafka"><img src="assets/project-stadium.svg" width="49%" alt="Stadium Reservation Microservices: Node.js, gRPC, Kafka and a REST + GraphQL gateway."></a>
@@ -25,5 +25,5 @@
 <br>
 
 <p align="center">
-  <img src="assets/stack.svg" width="100%" alt="Tech stack: Python, Java, C, C++, SQL, Dart; pandas, scikit-learn, XGBoost; Node.js, Express, GraphQL, gRPC, Kafka; PostgreSQL, MySQL, MongoDB, Firebase; Flutter, Angular, Django, Symfony, .NET; Git, Robot Framework.">
+  <img src="assets/stack.svg" width="100%" alt="Tech stack: Groq, Chroma, sentence-transformers, BM25, Streamlit, PyMuPDF; Python, Java, C, C++, SQL, Dart; pandas, scikit-learn, XGBoost; Node.js, Express, GraphQL, gRPC, Kafka; PostgreSQL, MySQL, MongoDB, Firebase; Flutter, Angular, Django, Symfony, .NET; Git, Robot Framework.">
 </p>
