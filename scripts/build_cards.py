@@ -129,15 +129,8 @@ def hero():
                    "building RAG systems, LLM apps and ML pipelines. RAG and LLMs, NLP, "
                    "machine learning, backend and APIs.")
     c.block(0, 0, W - SHADOW, H - SHADOW, NAVY, r=26, dots=True)
-    # monogram: cream tile with an orange offset block behind it
-    c.add('<g transform="rotate(-5 100 112)">')
-    c.add(f'<rect x="58" y="72" width="96" height="96" rx="22" fill="{COLORS["orange"]}" '
-          f'stroke="{INK}" stroke-width="3" transform="translate(9 9)"/>')
-    c.add(f'<rect x="58" y="72" width="96" height="96" rx="22" fill="{CREAM}" stroke="{INK}" stroke-width="4"/>')
-    c.text(106, 145, "S", "Display800", 78, INK, "middle")
-    c.add("</g>")
     # greeting, with the name on a red block
-    x, y = 190, 128
+    x, y = 44, 128
     w = c.text(x, y, "Hi, I'm", "Display800", 66)
     nx = x + w + 14
     nw = width("Salah", "Display800", 66) + 28
@@ -154,10 +147,8 @@ def hero():
     label = "salahghezaiel.me"
     sw = width(label, "Display800", 20) + 34
     sx = W - SHADOW - 36 - sw
-    c.add(f'<g transform="rotate(6 {sx + sw / 2} 52)">')
     c.block(sx, 30, sw, 44, COLORS["orange"], r=12, shadow=5, border=3)
     c.text(sx + sw / 2, 60, label, "Display800", 20, INK, "middle")
-    c.add("</g>")
     return c
 
 
